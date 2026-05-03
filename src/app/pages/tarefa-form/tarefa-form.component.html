@@ -1,0 +1,60 @@
+<div class="tarefa-form-container">
+  <div class="header">
+    <h2>{{ isEdicao ? 'Editar Tarefa' : 'Nova Tarefa' }}</h2>
+  </div>
+
+  <form class="card" (ngSubmit)="salvar()" #tarefaForm="ngForm">
+    <div class="form-group">
+      <label for="titulo">Título *</label>
+      <input type="text" id="titulo" name="titulo" 
+             [(ngModel)]="tarefa.titulo" 
+             required minlength="3" 
+             #tituloField="ngModel">
+      <div class="error-msg" *ngIf="tituloField.invalid && tituloField.touched">
+        <small *ngIf="tituloField.errors?.['required']">O título é obrigatório.</small>
+        <small *ngIf="tituloField.errors?.['minlength']">O título deve ter pelo menos 3 caracteres.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" name="descricao" rows="4"
+                [(ngModel)]="tarefa.descricao"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md">
+        <label for="categoria">Categoria *</label>
+        <select id="categoria" name="categoria" 
+                [(ngModel)]="tarefa.categoria" 
+                required 
+                #categoriaField="ngModel">
+          <option value="" disabled selected>Selecione uma categoria...</option>
+          <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+        </select>
+        <div class="error-msg" *ngIf="categoriaField.invalid && categoriaField.touched">
+          <small>A categoria é obrigatória.</small>
+        </div>
+      </div>
+
+      <div class="form-group col-md">
+        <label for="prioridade">Prioridade *</label>
+        <select id="prioridade" name="prioridade" 
+                [(ngModel)]="tarefa.prioridade" 
+                required 
+                #prioridadeField="ngModel">
+          <option value="" disabled selected>Selecione a prioridade...</option>
+          <option *ngFor="let prio of prioridades" [value]="prio">{{ prio }}</option>
+        </select>
+        <div class="error-msg" *ngIf="prioridadeField.invalid && prioridadeField.touched">
+          <small>A prioridade é obrigatória.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" routerLink="/tarefas">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="tarefaForm.invalid">Salvar</button>
+    </div>
+  </form>
+</div>

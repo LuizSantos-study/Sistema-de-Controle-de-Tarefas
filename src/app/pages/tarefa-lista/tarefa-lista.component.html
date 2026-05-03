@@ -1,0 +1,69 @@
+<div class="tarefa-lista">
+  <div class="header">
+    <h2>Minhas Tarefas</h2>
+    <button class="btn btn-primary" routerLink="/tarefa/nova">Nova Tarefa</button>
+  </div>
+
+  <div class="filtros card">
+    <div class="form-group row">
+      <div class="col">
+        <label>Buscar</label>
+        <input type="text" [(ngModel)]="buscaTexto" placeholder="Título ou descrição...">
+      </div>
+      <div class="col">
+        <label>Status</label>
+        <select [(ngModel)]="filtroStatus">
+          <option value="Todas">Todas</option>
+          <option value="Pendentes">Pendentes</option>
+          <option value="Concluídas">Concluídas</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>Categoria</label>
+        <select [(ngModel)]="filtroCategoria">
+          <option value="">Todas</option>
+          <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>Prioridade</label>
+        <select [(ngModel)]="filtroPrioridade">
+          <option value="">Todas</option>
+          <option *ngFor="let prio of prioridades" [value]="prio">{{ prio }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="lista">
+    <div *ngIf="tarefas.length === 0" class="empty-state card">
+      Nenhuma tarefa encontrada com os filtros atuais.
+    </div>
+
+    <div class="task-card card" *ngFor="let t of tarefas" [class.concluida]="t.concluida" [class.alta]="t.prioridade === 'Alta'">
+      <div class="task-header">
+        <div class="title-section">
+          <input type="checkbox" [checked]="t.concluida" (change)="alternarConclusao(t.id)">
+          <h3 [class.strike]="t.concluida">{{ t.titulo }}</h3>
+        </div>
+        <div class="badges">
+          <span class="badge category-badge">{{ t.categoria }}</span>
+          <span class="badge priority-badge" [ngClass]="'prio-' + t.prioridade.toLowerCase().replace('é', 'e')">{{ t.prioridade }}</span>
+        </div>
+      </div>
+      
+      <p class="description" *ngIf="t.descricao">{{ t.descricao }}</p>
+      
+      <div class="task-footer">
+        <div class="dates">
+          <small>Criado: {{ t.dataCriacao | date:'short' }}</small>
+          <small *ngIf="t.concluida && t.dataConclusao">| Concluído: {{ t.dataConclusao | date:'short' }}</small>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary btn-sm" [routerLink]="['/tarefa/editar', t.id]">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="excluirTarefa(t.id)">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
